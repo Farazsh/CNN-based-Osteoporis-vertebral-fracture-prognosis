@@ -90,6 +90,7 @@ class Fusion(nn.Module):
   return self.head(torch.cat([self.drop(ct),direct],1)).flatten()
 net=Fusion().cuda()
 out=D.parent/'importance'
+out.mkdir(parents=True, exist_ok=True)
 ref={r['SubjectID']:r for r in csv.DictReader((B.parent/'figures_en/oof.csv').open())}
 ids=np.array(list(people))[te]
 binary=np.array([ref[k]['cnn']=='True' for k in ids])
