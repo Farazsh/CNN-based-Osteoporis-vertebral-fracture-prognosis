@@ -1,0 +1,119 @@
+\documentclass{article}
+\usepackage{spconf,amsmath,graphicx}
+\usepackage[T1]{fontenc}
+\title{Clinical conditioning of baseline CT for vertebral fracture prognosis over five and ten years}
+\input{authors}
+\begin{document}
+\maketitle
+\begin{abstract}
+Does conditioning spatial attention on clinical history improve vertebral fracture prognosis beyond direct clinical adjustment? We studied 3,654 older men with baseline computed tomography (CT) and 44 observed fractures by five years and 92 by ten years. We trained an image-only Cox model, then conditioned its query on clinical variables with profile dropout and an attention consistency penalty. We repeated four outer folds with ten matched seeds. With pretrained CT features, the pooled ensemble achieved censoring-adjusted areas under the ROC curve of 83.30\% and 82.85\% at five and ten years. Gains over direct adjustment were 0.92 and 0.56 percentage points. Both paired participant intervals included zero. The ten-year gain was consistent across training runs, but its magnitude in new patients remains uncertain.
+\end{abstract}
+\begin{keywords}
+Longitudinal follow-up, vertebral fracture, computed tomography, survival analysis, clinical conditioning
+\end{keywords}
+\section{Introduction}
+A man followed for six fracture-free years is an observed control at five years. His fracture status at ten years may be unknown. A fixed binary endpoint discards some of this information. We ask how the value of adding clinical data to baseline lumbar CT varies with the prediction horizon.
+
+Earlier studies of older men compared CNN architectures, Cox regression with CNN scores~\cite{architecture} and pretraining strategies~\cite{pretrain}. Gains in vertebral fracture diagnosis transferred inconsistently to prognosis. For hip fracture prediction in women, Koser et al.~\cite{koser} used a task token to aggregate pelvic radiograph features and clinical factors before a deep transformation survival model.
+
+We distinguish two roles for a patient's clinical history. It can change risk directly or modify which CT regions contribute to prediction. We compare these mechanisms at five and ten years using the same baseline predictions. Follow-up supplies longitudinal outcomes. No repeat scan or post-baseline covariate enters the model.
+
+\section{Methods}
+\subsection{Cohort and outcomes}
+The Osteoporotic Fractures in Men study (MrOS) enrolled men aged 65 years or older at six US sites~\cite{mros}. We analyzed 3,654 men with usable baseline lumbar CT and positive follow-up time (mean age $73.5\pm5.9$ years). Of these, 3,499 had both L1 and L2 patches and 155 had one. We used the MrOS ten-year incident vertebral fracture indicator (\texttt{IF10SQ1}) and the recorded event or last observation time, truncated at 3,653 days. We fitted survival models to all participants, including men censored before ten years. There were 92 observed events, with 22--24 per outer fold.
+
+For historical comparability~\cite{architecture,pretrain}, tuning used ten-year binary AUROC in the predefined MrOS-CNN subset (92 cases and 2,457 controls). Our subsequent horizon analyses use all four full assessment folds.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/model.pdf}
+\caption{Two-stage training. The image model supplies a fixed reference score and an initial query. During adaptation, one dropout mask per patient controls both clinical paths. The dashed arrow denotes a Jensen--Shannon (JS) penalty between reference and updated attention distributions. The CT encoder stays fixed during attention training.}
+\label{fig:model}
+\end{figure*}
+
+\subsection{Image and clinical inputs}
+We clipped CT intensities to $[-100,1000]$ HU, scaled them to $[0,1]$ and resampled each patch to $47^3$ voxels by trilinear interpolation. A three-dimensional SE-ResNet-50 pretrained with Bootstrap Your Own Latent (BYOL)~\cite{byol,pretrain} produced $3\times3\times3$ feature grids at its third residual stage. Each patient contributed 27 or 54 valid tokens with 1,024 channels each. We standardized channels using training data, projected them to a common dimension and added a learned linear encoding of vertebral level and three grid coordinates. Masking excluded absent vertebrae before softmax normalization.
+
+The ten clinical inputs were age, body mass index, maximum baseline semiquantitative vertebral grade, prior hip and wrist fractures as two indicators, diabetes, cardiac disease, osteoporosis medication, weekly alcohol intake and smoking status. We imputed continuous inputs by training medians and discrete inputs by training modes. We log-transformed alcohol intake after adding one and standardized the nine non-smoking inputs. Each scalar had its own four-dimensional affine embedding. Smoking used a categorical lookup. The query used a learned per-variable vector to indicate missingness.
+
+\subsection{Independent image supervision}
+Let $X$ denote the valid projected tokens. For a single attention head of width $d$, the image representation is
+\begin{equation}
+ A(q,X)=\operatorname{softmax}(qX^\top/\sqrt{d}),\quad
+ h(q,X)=A(q,X)X .
+\end{equation}
+For two heads, each operates on its channel block and their pooled outputs are concatenated. The image query $q_0$ is shared across participants. It is the average of learned embeddings evaluated at fixed reference inputs. All spatial variation at this stage comes from the CT tokens. A linear readout produces a patient log risk.
+
+We minimized the negative Cox partial log likelihood~\cite{cox} using complete risk sets and Efron's treatment of ties~\cite{efron}. Censored participants contributed until their last observation. Averaging log risks over checkpoints produced the reference $\bar r_I$.
+
+\subsection{Residual clinical conditioning}
+We initialized a trainable copy of the image pathway at the central checkpoint $\theta_0$ (Fig.~\ref{fig:model}). Let $h_0$ and $h_c$ denote pooling with the current shared query and its clinically perturbed counterpart, respectively. If $e(c)$ concatenates the ten embeddings after a hyperbolic tangent, the conditional query is $q_c=q_0+mW e(c)$. A Bernoulli mask $m$ retains the entire clinical profile with probability 0.5 during training and equals one at inference. This form of modality dropout~\cite{drop} keeps both clinical paths synchronized.
+
+Writing $r_{\theta}(X)$ for the current unconditioned image score and $w$ for its readout, we predict
+\begin{align}
+ r &= \bar r_I + r_{\theta}(X)-r_{\theta_0}(X) \nonumber\\
+   &\quad +(w+v)^\top(h_c-h_0)+m\,\beta^\top c .\label{eq:res}
+\end{align}
+Here $c$ uses two indicators for smoking. The direct term changes risk independently of spatial pooling. The vector $v$ adjusts the readout of the representation change. Initializing $W,v,\beta$ to zero makes Eq.~(\ref{eq:res}) reproduce $\bar r_I$ exactly.
+
+We minimized $\mathcal L_{\rm Cox}$ plus the mean Jensen--Shannon divergence between conditional and frozen reference attention, weighted equally. We averaged attention over heads before computing divergence. This penalty discourages large spatial changes without requiring voxel-level fracture annotations.
+
+\begin{table*}[t]
+\centering
+\caption{Pooled discrimination (\%) in 3,654 men. Each participant contributes one held-out log risk averaged over ten seeds. Brackets give 95\% participant bootstrap intervals. Both paths combine direct clinical adjustment and query conditioning. JS denotes the attention consistency penalty.}
+\label{tab:main}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrr@{}}
+\hline
+Encoder & Model & 5-year AUC & 10-year AUC & Harrell's C \\
+\hline
+\input results.tex
+\hline
+\end{tabular*}
+\end{table*}
+\section{Experimental design}
+\subsection{Outer-fold replication}
+We held out one of four participant folds at a time and trained on the other three. We repeated these fits with ten distinct ten-digit random seeds, matched across all conditions. We kept the pretrained BYOL weights fixed in one arm. In the other, we fine-tuned the full encoder with Cox supervision separately for each seed and training partition (ten AdamW epochs, maximum encoder learning rate $10^{-5}$). Preprocessing statistics came from training participants.
+
+We reused fold-specific settings from earlier inner validation. No new inner fits, hyperparameter search or early stopping were performed. Earlier development screened 12 image configurations and selected a learning-rate pair and duration for adaptation without regularization. We shared this adaptation schedule across controls. For the image model we fixed the window center $E$ at the median of the three previously selected seed-specific durations per fold. Both stages averaged log risks from $\max(1,\mathrm{round}(2E/3))$ through $\lceil1.5E\rceil$ using their respective centers.
+
+We compared initial and continued CT training with direct adjustment ($W=0$), query conditioning ($\beta=0$) and both clinical paths with or without the JS penalty. All clinical models used 50\% profile dropout.
+
+\subsection{Longitudinal evaluation}
+At horizon $t$, cases fractured by $t$ and controls remained under observation without fracture beyond $t$. We computed cumulative/dynamic AUC~\cite{timeauc} with inverse censoring weights estimated by Kaplan--Meier in the corresponding training partition. We also computed Harrell's C~\cite{harrell} over follow-up.
+
+We averaged log risks over ten seeds for each participant, concatenated the four test folds and drew 5,000 bootstrap samples of 3,654 participants with replacement. We report percentile intervals for scores and paired differences using common draws, fixed scores and fixed censoring weights. These intervals exclude training and selection variability.
+
+Following Shaikh et al.~\cite{pretrain}, we separately tested consistency across seeds. One-sided paired $t$-tests used ten matched pairs of equally weighted four-fold means. We applied Holm correction separately to tests favoring the regularized model over five controls (30 tests across three metrics and two encoders) and Cox fine-tuning over pretraining alone (18 tests). These tests quantify variation with training randomness on fixed participants.
+
+\section{Results}
+\subsection{Discrimination across follow-up}
+At five years, 44 men had fractured, 3,190 remained under observation without fracture and 420 were censored. By ten years these counts were 92, 2,463 and 1,099. Each model produced a fixed ranking. The sets of cases and controls changed with time.
+
+With pretrained BYOL, combining both paths with JS gained 0.62 and 0.26 AUC points over initial CT at five and ten years (Table~\ref{tab:main}). Against direct adjustment, the corresponding differences were 0.92 points ($-0.05$ to 2.03) and 0.56 points ($-0.09$ to 1.25). The five-year gain over both paths without JS was 0.25 points (0.01 to 0.52) in an unadjusted interval (Fig.~\ref{fig:paired}).
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/horizons.pdf}
+\caption{Both paths with JS minus each comparator using pretrained BYOL. Bars give paired 95\% bootstrap intervals.}
+\label{fig:paired}
+\end{figure}
+
+After Cox fine-tuning, the regularized model gained 0.18 points over direct adjustment at five years ($-1.00$ to 1.22) and lost 0.27 points at ten years ($-1.09$ to 0.45). Its ten-year AUC was 1.60 points lower than with pretrained features alone (paired difference $-2.72$ to $-0.47$).
+
+\subsection{Variation across seeds and participants}
+Against initial CT, the regularized pretrained model improved mean fold AUC across seeds at five and ten years (Holm-adjusted $p=0.029$ and $0.026$). Against direct adjustment, the corresponding $p$-values were 0.441 and 0.045. With fine-tuning they were 0.013 and 1.000. Neither encoder showed a consistent gain in Harrell's C over direct adjustment ($p=1.000$ for both).
+
+The ten-year comparison with direct adjustment illustrates the distinction between analyses. For pretrained BYOL, the mean gain across matched runs was 0.24 points. Pooling seed-averaged predictions gave a gain of 0.56 points, but the paired participant interval included zero.
+
+The five-year AUC of the pretrained model with both paths and JS ranged from 74.31\% to 93.33\% across the four test folds. Cox scores can differ in location and scale across fits. Standardizing scores by the corresponding training mean and standard deviation before seed averaging reduced its five-year advantage over direct adjustment from 0.92 to 0.44 points and its ten-year advantage from 0.56 to 0.33 points.
+
+\section{Discussion and conclusion}
+The pretrained model with clinical conditioning had the highest pooled AUC at both horizons. Its ten-year AUC exceeded query-only conditioning by just 0.05 points. We cannot attribute the improvement over CT to a specific spatial mechanism. When prioritizing the highest-risk fifth of each test fold, both initial CT and the regularized pretrained model captured 56 of 92 observed fractures. Three cases entered this group and three left it after conditioning.
+
+The event count limits precision, particularly at five years. We identified the combined model after examining earlier outer results. Repeated training on the same splits cannot remove this selection bias. Independent evaluation should retain direct adjustment as a comparator. Our baseline model cannot update risk after treatment or illness. The weighting assumes independent censoring, and treating death as censoring limits interpretation in the presence of competing mortality.
+
+\input{declarations}
+\bibliographystyle{IEEEbib}
+\bibliography{references}
+\end{document}

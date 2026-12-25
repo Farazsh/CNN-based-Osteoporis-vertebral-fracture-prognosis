@@ -1,0 +1,9 @@
+set -eu
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+mkdir -p "$(dirname "$2")"
+pids=()
+for i in {0..3}; do CUDA_VISIBLE_DEVICES=$i "${TORCH_PY:-python3}" -u "$1" "$i" "${@:2}" >"$2-$i.log" 2>&1 & pids+=("$!"); done
+status=0
+for pid in "${pids[@]}"; do wait "$pid" || status=1; done
+tail -n1 "$2"-*.log
+exit "$status"

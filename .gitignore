@@ -7,3 +7,33 @@ __pycache__/
 
 # Editor
 .idea/
+# MrOS local inputs and generated research artifacts
+.venv*/
+ca_ckpts/
+MrOs_dataset/
+Saved_models/
+data/
+wandb/
+*.ckpt
+*.pt
+*.pth
+*.nii
+*.nii.gz
+*.npy
+*.npz
+*.sas7bdat
+*.xlsx
+*.docx
+*.log
+/survival_outputs/**
+!/survival_outputs/attention_pilot/
+!/survival_outputs/attention_early/
+!/survival_outputs/attention_hpo/
+!/survival_outputs/attention_pilot/README.txt
+!/survival_outputs/attention_early/README.txt
+!/survival_outputs/attention_hpo/README.txt
+/MrOS_attention_exps/**/fold[0-3]/
+/MrOS_attention_exps/**/outer[0-3]/
+/MrOS_attention_exps/**/logs/
+/MrOS_attention_exps/spatial_paper/ten/out/
+/MrOS_attention_exps/spatial_paper/nested_ft/enc/

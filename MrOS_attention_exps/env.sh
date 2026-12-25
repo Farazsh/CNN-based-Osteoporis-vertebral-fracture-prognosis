@@ -1,0 +1,3 @@
+cd "$(dirname "$0")"
+umask 077
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1

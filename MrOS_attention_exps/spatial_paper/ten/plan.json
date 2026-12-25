@@ -1,0 +1,188 @@
+{
+  "seeds": [
+    1914370597,
+    3528973399,
+    2828166314,
+    3346139885,
+    1911163504,
+    1827476197,
+    2380844726,
+    1027090500,
+    2912509378,
+    3032485898
+  ],
+  "bootstrap": 3824726093,
+  "B": 5000,
+  "models": [
+    "Image",
+    "C0",
+    "C7d",
+    "C7q",
+    "C7",
+    "C6"
+  ],
+  "Frozen": [
+    {
+      "settings": {
+        "dim": 16,
+        "heads": 1,
+        "lr": 0.004,
+        "wd": 0.004206145780153613,
+        "dropout": 0.45,
+        "image_dropout": 0.25,
+        "norm": false,
+        "vdrop": 0.1,
+        "arch": 6,
+        "weighted": true,
+        "setting": 0,
+        "reg": 0
+      },
+      "image_trial": 3,
+      "E": 7,
+      "adapt_trial": 1,
+      "center": 3
+    },
+    {
+      "settings": {
+        "dim": 16,
+        "heads": 1,
+        "lr": 0.004,
+        "wd": 0.004206145780153613,
+        "dropout": 0.45,
+        "image_dropout": 0.25,
+        "norm": false,
+        "vdrop": 0.1,
+        "arch": 6,
+        "weighted": true,
+        "setting": 0,
+        "reg": 0
+      },
+      "image_trial": 3,
+      "E": 8,
+      "adapt_trial": 1,
+      "center": 3
+    },
+    {
+      "settings": {
+        "dim": 16,
+        "heads": 1,
+        "lr": 0.004,
+        "wd": 0.004206145780153613,
+        "dropout": 0.45,
+        "image_dropout": 0.25,
+        "norm": false,
+        "vdrop": 0.1,
+        "arch": 6,
+        "weighted": true,
+        "setting": 0,
+        "reg": 0
+      },
+      "image_trial": 3,
+      "E": 8,
+      "adapt_trial": 2,
+      "center": 6
+    },
+    {
+      "settings": {
+        "dim": 16,
+        "heads": 1,
+        "lr": 0.004,
+        "wd": 0.004206145780153613,
+        "dropout": 0.45,
+        "image_dropout": 0.25,
+        "norm": false,
+        "vdrop": 0.1,
+        "arch": 6,
+        "weighted": true,
+        "setting": 0,
+        "reg": 0
+      },
+      "image_trial": 3,
+      "E": 8,
+      "adapt_trial": 1,
+      "center": 3
+    }
+  ],
+  "Cox": [
+    {
+      "settings": {
+        "dim": 16,
+        "heads": 1,
+        "lr": 0.004,
+        "wd": 0.004206145780153613,
+        "dropout": 0.45,
+        "image_dropout": 0.25,
+        "norm": false,
+        "vdrop": 0.1,
+        "arch": 6,
+        "weighted": true,
+        "setting": 0,
+        "reg": 0
+      },
+      "image_trial": 3,
+      "E": 8,
+      "adapt_trial": 0,
+      "center": 9
+    },
+    {
+      "settings": {
+        "dim": 16,
+        "heads": 2,
+        "lr": 0.0017315045124332233,
+        "wd": 0.02050889021900896,
+        "dropout": 0.25909090909090904,
+        "image_dropout": 0.25,
+        "norm": false,
+        "vdrop": 0.0,
+        "arch": 6,
+        "weighted": true,
+        "setting": 0,
+        "reg": 0
+      },
+      "image_trial": 1,
+      "E": 14,
+      "adapt_trial": 0,
+      "center": 3
+    },
+    {
+      "settings": {
+        "dim": 16,
+        "heads": 2,
+        "lr": 0.0017315045124332233,
+        "wd": 0.02050889021900896,
+        "dropout": 0.25909090909090904,
+        "image_dropout": 0.25,
+        "norm": false,
+        "vdrop": 0.0,
+        "arch": 6,
+        "weighted": true,
+        "setting": 0,
+        "reg": 0
+      },
+      "image_trial": 1,
+      "E": 15,
+      "adapt_trial": 1,
+      "center": 12
+    },
+    {
+      "settings": {
+        "dim": 16,
+        "heads": 2,
+        "lr": 0.0017315045124332233,
+        "wd": 0.02050889021900896,
+        "dropout": 0.25909090909090904,
+        "image_dropout": 0.25,
+        "norm": false,
+        "vdrop": 0.0,
+        "arch": 6,
+        "weighted": true,
+        "setting": 0,
+        "reg": 0
+      },
+      "image_trial": 1,
+      "E": 9,
+      "adapt_trial": 0,
+      "center": 6
+    }
+  ]
+}

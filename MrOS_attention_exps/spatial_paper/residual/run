@@ -1,0 +1,9 @@
+set -eu
+umask 077
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONPATH=$PWD
+pids=()
+for i in {0..3}; do CUDA_VISIBLE_DEVICES=$i "${TORCH_PY:-python3}" -u residual/$1.py "$i" "${@:2}" >"residual/logs/$1-$2-$3-$i.log" 2>&1 & pids+=("$!"); done
+status=0
+for pid in "${pids[@]}"; do wait "$pid" || status=1; done
+tail -n1 residual/logs/$1-$2-$3-*.log
+exit "$status"

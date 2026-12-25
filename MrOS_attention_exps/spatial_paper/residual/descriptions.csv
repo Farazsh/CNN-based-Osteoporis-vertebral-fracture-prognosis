@@ -1,0 +1,32 @@
+model,architecture
+Image,Wide image-only teacher
+Anchored,Previous anchored attention from scratch
+R0,Clinical only ridge
+R3,Joint additive attention pilot
+R3x,Joint additive extended search
+A1,Cross-fitted offset + ridge
+A2,Cross-fitted offset + elastic net
+A3,Cross-fitted offset + MLP
+A4,Cross-fitted offset + bounded MLP
+A5,Cross-fitted offset + gated MLP
+D,Frozen teacher + direct linear correction
+B1,Frozen + query residual + direct score
+B1q,Frozen + query residual only
+B2,Frozen + learned interaction head + direct
+B2q,Frozen + learned interaction head only
+B3,Partial attention adaptation
+B4,Full attention adaptation
+B4q,Full adaptation without direct score
+B5,Full adaptation + teacher consistency
+Continue,Image-only continuation independently tuned
+C0,Image-only continuation matched to B4
+C1,Auxiliary image Cox loss
+C2,Prediction consistency matched to B4
+C3,Attention consistency
+C4,25% profile dropout
+C5,20% variable dropout
+C6,50% profile dropout + attention consistency
+C7,50% profile dropout
+C7d,50% profile dropout direct only
+C7q,50% profile dropout query only
+Bshort,Short adaptation search

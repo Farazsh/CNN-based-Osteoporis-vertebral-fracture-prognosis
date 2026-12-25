@@ -48,3 +48,7 @@ If you find this work useful in your research, please consider citing:
 ```
 
 
+
+## Multimodal attention experiments
+
+See [reproduction instructions](MrOS_attention_exps/README.md) for the post-PCA MrOS attention experiments and locked ten-seed analysis.

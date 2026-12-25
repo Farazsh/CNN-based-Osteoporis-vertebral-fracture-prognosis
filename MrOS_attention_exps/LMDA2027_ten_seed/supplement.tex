@@ -1,0 +1,442 @@
+\documentclass[10pt]{article}
+\renewcommand{\rmdefault}{ptm}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\setlength{\textwidth}{7in}
+\setlength{\oddsidemargin}{-.25in}
+\setlength{\textheight}{9.45in}
+\setlength{\topmargin}{-.68in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\pagestyle{plain}
+\begin{document}
+{\Large\bfseries Supplementary results for vertebral fracture prognosis}
+\section*{S1. Outer test folds with Pretrained BYOL}
+Each cell reports discrimination in percent after averaging ten log risks per participant. The final column gives the unweighted mean and sample SD of the four fold scores. The main paper instead pools participants before scoring. JS denotes the Jensen--Shannon attention penalty. Both two-path models use clinical profile dropout.
+\par\begingroup\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\hline Model & Fold 0 & Fold 1 & Fold 2 & Fold 3 & Mean $\pm$ SD \\ \hline
+\multicolumn{6}{@{}l}{\textbf{5-year AUC}}\\
+Initial CT & 92.98 & 83.06 & 73.00 & 82.85 & 82.97 $\pm$ 8.16 \\
+Continued CT & 93.09 & 83.45 & 72.82 & 83.20 & 83.14 $\pm$ 8.28 \\
+Direct adjustment & 93.19 & 83.68 & 73.12 & 83.33 & 83.33 $\pm$ 8.20 \\
+Query only & 93.33 & 83.94 & 73.96 & 83.00 & 83.56 $\pm$ 7.92 \\
+Both paths & 93.31 & 83.94 & 73.94 & 83.20 & 83.60 $\pm$ 7.91 \\
+Both paths + JS & 93.33 & 83.91 & 74.31 & 83.22 & 83.70 $\pm$ 7.77 \\
+\multicolumn{6}{@{}l}{\textbf{10-year AUC}}\\
+Initial CT & 86.97 & 79.36 & 79.47 & 85.73 & 82.88 $\pm$ 4.03 \\
+Continued CT & 86.99 & 79.51 & 79.35 & 85.88 & 82.93 $\pm$ 4.07 \\
+Direct adjustment & 87.07 & 79.70 & 79.07 & 86.11 & 82.99 $\pm$ 4.19 \\
+Query only & 87.08 & 80.31 & 79.56 & 86.37 & 83.33 $\pm$ 3.94 \\
+Both paths & 87.04 & 80.36 & 79.39 & 86.45 & 83.31 $\pm$ 4.00 \\
+Both paths + JS & 87.06 & 80.34 & 79.39 & 86.44 & 83.31 $\pm$ 4.00 \\
+\multicolumn{6}{@{}l}{\textbf{Harrell's C}}\\
+Initial CT & 87.09 & 78.55 & 77.06 & 84.50 & 81.80 $\pm$ 4.77 \\
+Continued CT & 87.11 & 78.74 & 76.83 & 84.67 & 81.84 $\pm$ 4.85 \\
+Direct adjustment & 87.17 & 78.91 & 76.54 & 84.85 & 81.87 $\pm$ 4.97 \\
+Query only & 87.01 & 79.21 & 76.70 & 84.76 & 81.92 $\pm$ 4.78 \\
+Both paths & 86.99 & 79.24 & 76.44 & 84.86 & 81.88 $\pm$ 4.88 \\
+Both paths + JS & 87.01 & 79.22 & 76.52 & 84.86 & 81.90 $\pm$ 4.86 \\
+\multicolumn{6}{@{}l}{\textbf{Binary AUROC}}\\
+Initial CT & 87.49 & 79.57 & 79.41 & 85.83 & 83.07 $\pm$ 4.20 \\
+Continued CT & 87.52 & 79.74 & 79.31 & 86.02 & 83.15 $\pm$ 4.23 \\
+Direct adjustment & 87.62 & 79.94 & 79.10 & 86.25 & 83.23 $\pm$ 4.33 \\
+Query only & 87.67 & 80.54 & 79.63 & 86.54 & 83.60 $\pm$ 4.09 \\
+Both paths & 87.64 & 80.59 & 79.49 & 86.63 & 83.59 $\pm$ 4.14 \\
+Both paths + JS & 87.65 & 80.57 & 79.52 & 86.63 & 83.59 $\pm$ 4.14 \\
+\multicolumn{6}{@{}l}{\textbf{AUPRC}}\\
+Initial CT & 34.88 & 10.97 & 12.01 & 23.95 & 20.45 $\pm$ 11.28 \\
+Continued CT & 36.04 & 11.08 & 12.12 & 23.56 & 20.70 $\pm$ 11.69 \\
+Direct adjustment & 36.94 & 11.23 & 11.88 & 24.97 & 21.25 $\pm$ 12.22 \\
+Query only & 33.41 & 11.84 & 17.88 & 30.60 & 23.43 $\pm$ 10.26 \\
+Both paths & 33.03 & 11.93 & 14.53 & 30.31 & 22.45 $\pm$ 10.76 \\
+Both paths + JS & 33.10 & 11.93 & 17.55 & 30.29 & 23.22 $\pm$ 10.12 \\
+\hline\end{tabular*}\par\endgroup
+Fold sizes (fractures) in order are 910 (22), 913 (23), 908 (23), 923 (24). The first three measures use all 3,654 participants. Binary AUROC and trapezoidal area under the precision--recall curve (AUPRC) use the historical subset of 2,549 men.
+\textbf{Pooled binary performance.} Brackets give participant bootstrap 95\% intervals.
+\par\begingroup\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\hline Model & Binary AUROC & AUPRC \\ \hline
+Initial CT & 82.82 [78.79, 86.55] & 16.71 [11.66, 23.77] \\
+Continued CT & 82.57 [78.45, 86.35] & 16.69 [11.60, 23.75] \\
+Direct adjustment & 82.55 [78.36, 86.36] & 17.20 [11.90, 24.50] \\
+Query only & 83.10 [78.91, 86.94] & 19.03 [13.12, 27.13] \\
+Both paths & 83.05 [78.85, 86.92] & 19.05 [13.17, 27.17] \\
+Both paths + JS & 83.16 [79.02, 87.00] & 18.96 [13.09, 26.97] \\
+\hline\end{tabular*}\par\endgroup
+\newpage
+\section*{S2. Outer test folds with Cox fine-tuned BYOL}
+Each cell reports discrimination in percent after averaging ten log risks per participant. The final column gives the unweighted mean and sample SD of the four fold scores. The main paper instead pools participants before scoring. JS denotes the Jensen--Shannon attention penalty. Both two-path models use clinical profile dropout.
+\par\begingroup\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\hline Model & Fold 0 & Fold 1 & Fold 2 & Fold 3 & Mean $\pm$ SD \\ \hline
+\multicolumn{6}{@{}l}{\textbf{5-year AUC}}\\
+Initial CT & 92.62 & 84.01 & 73.34 & 81.04 & 82.75 $\pm$ 7.97 \\
+Continued CT & 92.65 & 84.04 & 73.24 & 81.12 & 82.76 $\pm$ 8.02 \\
+Direct adjustment & 92.85 & 84.12 & 73.51 & 81.14 & 82.90 $\pm$ 8.00 \\
+Query only & 93.21 & 84.29 & 74.58 & 81.26 & 83.34 $\pm$ 7.73 \\
+Both paths & 93.19 & 84.41 & 74.65 & 81.36 & 83.40 $\pm$ 7.69 \\
+Both paths + JS & 93.19 & 84.41 & 74.63 & 81.39 & 83.40 $\pm$ 7.70 \\
+\multicolumn{6}{@{}l}{\textbf{10-year AUC}}\\
+Initial CT & 86.88 & 78.94 & 78.61 & 85.06 & 82.37 $\pm$ 4.22 \\
+Continued CT & 86.87 & 78.93 & 78.51 & 85.12 & 82.36 $\pm$ 4.26 \\
+Direct adjustment & 86.90 & 78.95 & 78.54 & 85.21 & 82.40 $\pm$ 4.28 \\
+Query only & 87.19 & 79.21 & 78.30 & 85.37 & 82.52 $\pm$ 4.42 \\
+Both paths & 87.13 & 79.26 & 78.28 & 85.40 & 82.52 $\pm$ 4.41 \\
+Both paths + JS & 87.13 & 79.27 & 78.25 & 85.42 & 82.52 $\pm$ 4.42 \\
+\multicolumn{6}{@{}l}{\textbf{Harrell's C}}\\
+Initial CT & 86.89 & 78.50 & 76.39 & 83.50 & 81.32 $\pm$ 4.76 \\
+Continued CT & 86.89 & 78.51 & 76.33 & 83.56 & 81.32 $\pm$ 4.79 \\
+Direct adjustment & 86.97 & 78.52 & 76.27 & 83.61 & 81.34 $\pm$ 4.85 \\
+Query only & 87.09 & 78.68 & 75.79 & 83.71 & 81.32 $\pm$ 5.05 \\
+Both paths & 87.03 & 78.72 & 75.67 & 83.77 & 81.30 $\pm$ 5.08 \\
+Both paths + JS & 87.02 & 78.72 & 75.65 & 83.79 & 81.30 $\pm$ 5.08 \\
+\multicolumn{6}{@{}l}{\textbf{Binary AUROC}}\\
+Initial CT & 87.38 & 79.25 & 78.67 & 85.07 & 82.60 $\pm$ 4.31 \\
+Continued CT & 87.38 & 79.25 & 78.58 & 85.13 & 82.59 $\pm$ 4.34 \\
+Direct adjustment & 87.42 & 79.27 & 78.65 & 85.22 & 82.64 $\pm$ 4.35 \\
+Query only & 87.74 & 79.53 & 78.56 & 85.39 & 82.80 $\pm$ 4.46 \\
+Both paths & 87.71 & 79.59 & 78.55 & 85.43 & 82.82 $\pm$ 4.45 \\
+Both paths + JS & 87.71 & 79.60 & 78.53 & 85.44 & 82.82 $\pm$ 4.46 \\
+\multicolumn{6}{@{}l}{\textbf{AUPRC}}\\
+Initial CT & 30.86 & 10.77 & 12.50 & 23.10 & 19.31 $\pm$ 9.44 \\
+Continued CT & 31.38 & 10.78 & 12.34 & 23.11 & 19.40 $\pm$ 9.69 \\
+Direct adjustment & 32.32 & 10.78 & 16.64 & 23.60 & 20.84 $\pm$ 9.28 \\
+Query only & 32.21 & 10.91 & 20.10 & 27.37 & 22.65 $\pm$ 9.27 \\
+Both paths & 35.43 & 11.00 & 20.07 & 27.89 & 23.60 $\pm$ 10.48 \\
+Both paths + JS & 31.99 & 11.00 & 20.09 & 27.92 & 22.75 $\pm$ 9.26 \\
+\hline\end{tabular*}\par\endgroup
+Fold sizes (fractures) in order are 910 (22), 913 (23), 908 (23), 923 (24). The first three measures use all 3,654 participants. Binary AUROC and trapezoidal area under the precision--recall curve (AUPRC) use the historical subset of 2,549 men.
+\textbf{Pooled binary performance.} Brackets give participant bootstrap 95\% intervals.
+\par\begingroup\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\hline Model & Binary AUROC & AUPRC \\ \hline
+Initial CT & 81.81 [77.70, 85.72] & 14.46 [10.23, 20.47] \\
+Continued CT & 81.77 [77.61, 85.70] & 14.53 [10.26, 20.56] \\
+Direct adjustment & 81.80 [77.63, 85.74] & 14.74 [10.37, 20.95] \\
+Query only & 81.58 [77.22, 85.68] & 16.68 [11.33, 24.79] \\
+Both paths & 81.53 [77.14, 85.63] & 16.74 [11.35, 24.82] \\
+Both paths + JS & 81.59 [77.21, 85.67] & 16.73 [11.33, 24.81] \\
+\hline\end{tabular*}\par\endgroup
+\newpage\section*{S3. Variation across seeds with Pretrained BYOL}
+Each fold column gives mean $\pm$ sample SD over ten separate model fits (\%). The last column summarizes the four fold means with their sample SD, following the aggregation order in the MIUA pretraining study. The paired tests use the ten individual seeds, each first averaged over four folds.
+\par\begingroup\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\hline Model & Fold 0 & Fold 1 & Fold 2 & Fold 3 & Across folds \\ \hline
+\multicolumn{6}{@{}l}{\textbf{5-year AUC}}\\
+Initial CT & 92.74 $\pm$ 0.43 & 82.97 $\pm$ 1.00 & 72.82 $\pm$ 0.96 & 82.78 $\pm$ 0.40 & 82.83 $\pm$ 8.13 \\
+Continued CT & 92.76 $\pm$ 0.32 & 83.23 $\pm$ 1.03 & 72.69 $\pm$ 0.98 & 82.99 $\pm$ 0.35 & 82.92 $\pm$ 8.20 \\
+Direct adjustment & 92.94 $\pm$ 0.31 & 83.42 $\pm$ 0.98 & 73.07 $\pm$ 0.87 & 83.09 $\pm$ 0.40 & 83.13 $\pm$ 8.11 \\
+Query only & 93.03 $\pm$ 0.68 & 83.61 $\pm$ 0.99 & 73.72 $\pm$ 1.11 & 82.80 $\pm$ 0.62 & 83.29 $\pm$ 7.89 \\
+Both paths & 93.03 $\pm$ 0.67 & 83.71 $\pm$ 0.95 & 73.72 $\pm$ 1.22 & 82.85 $\pm$ 0.62 & 83.33 $\pm$ 7.89 \\
+Both paths + JS & 93.05 $\pm$ 0.67 & 83.69 $\pm$ 0.96 & 73.95 $\pm$ 1.28 & 82.86 $\pm$ 0.64 & 83.39 $\pm$ 7.80 \\
+\multicolumn{6}{@{}l}{\textbf{10-year AUC}}\\
+Initial CT & 86.82 $\pm$ 0.40 & 79.21 $\pm$ 0.70 & 79.38 $\pm$ 0.61 & 85.68 $\pm$ 0.35 & 82.77 $\pm$ 4.04 \\
+Continued CT & 86.79 $\pm$ 0.35 & 79.33 $\pm$ 0.67 & 79.18 $\pm$ 0.41 & 85.78 $\pm$ 0.34 & 82.77 $\pm$ 4.08 \\
+Direct adjustment & 86.86 $\pm$ 0.35 & 79.47 $\pm$ 0.69 & 79.00 $\pm$ 0.43 & 85.97 $\pm$ 0.31 & 82.82 $\pm$ 4.17 \\
+Query only & 86.83 $\pm$ 0.53 & 80.11 $\pm$ 1.07 & 79.28 $\pm$ 0.74 & 86.03 $\pm$ 0.57 & 83.06 $\pm$ 3.91 \\
+Both paths & 86.79 $\pm$ 0.54 & 80.20 $\pm$ 1.06 & 79.14 $\pm$ 0.78 & 86.10 $\pm$ 0.56 & 83.06 $\pm$ 3.95 \\
+Both paths + JS & 86.81 $\pm$ 0.54 & 80.20 $\pm$ 1.02 & 79.14 $\pm$ 0.76 & 86.12 $\pm$ 0.55 & 83.07 $\pm$ 3.96 \\
+\multicolumn{6}{@{}l}{\textbf{Harrell's C}}\\
+Initial CT & 86.90 $\pm$ 0.36 & 78.44 $\pm$ 0.58 & 76.94 $\pm$ 0.60 & 84.38 $\pm$ 0.29 & 81.67 $\pm$ 4.74 \\
+Continued CT & 86.88 $\pm$ 0.27 & 78.57 $\pm$ 0.55 & 76.72 $\pm$ 0.49 & 84.50 $\pm$ 0.27 & 81.66 $\pm$ 4.80 \\
+Direct adjustment & 86.94 $\pm$ 0.28 & 78.68 $\pm$ 0.58 & 76.43 $\pm$ 0.46 & 84.64 $\pm$ 0.26 & 81.67 $\pm$ 4.93 \\
+Query only & 86.79 $\pm$ 0.48 & 78.98 $\pm$ 0.82 & 76.41 $\pm$ 0.73 & 84.46 $\pm$ 0.49 & 81.66 $\pm$ 4.79 \\
+Both paths & 86.73 $\pm$ 0.49 & 79.05 $\pm$ 0.80 & 76.17 $\pm$ 0.78 & 84.51 $\pm$ 0.49 & 81.61 $\pm$ 4.86 \\
+Both paths + JS & 86.76 $\pm$ 0.49 & 79.05 $\pm$ 0.78 & 76.23 $\pm$ 0.78 & 84.52 $\pm$ 0.49 & 81.64 $\pm$ 4.85 \\
+\multicolumn{6}{@{}l}{\textbf{Binary AUROC}}\\
+Initial CT & 87.35 $\pm$ 0.39 & 79.42 $\pm$ 0.67 & 79.31 $\pm$ 0.58 & 85.81 $\pm$ 0.31 & 82.97 $\pm$ 4.21 \\
+Continued CT & 87.32 $\pm$ 0.32 & 79.56 $\pm$ 0.64 & 79.14 $\pm$ 0.41 & 85.93 $\pm$ 0.29 & 82.99 $\pm$ 4.24 \\
+Direct adjustment & 87.40 $\pm$ 0.32 & 79.70 $\pm$ 0.66 & 79.03 $\pm$ 0.42 & 86.12 $\pm$ 0.28 & 83.06 $\pm$ 4.31 \\
+Query only & 87.41 $\pm$ 0.52 & 80.34 $\pm$ 1.04 & 79.36 $\pm$ 0.71 & 86.20 $\pm$ 0.55 & 83.33 $\pm$ 4.06 \\
+Both paths & 87.38 $\pm$ 0.53 & 80.42 $\pm$ 1.02 & 79.24 $\pm$ 0.75 & 86.28 $\pm$ 0.55 & 83.33 $\pm$ 4.09 \\
+Both paths + JS & 87.40 $\pm$ 0.52 & 80.42 $\pm$ 0.98 & 79.26 $\pm$ 0.76 & 86.29 $\pm$ 0.55 & 83.34 $\pm$ 4.09 \\
+\multicolumn{6}{@{}l}{\textbf{AUPRC}}\\
+Initial CT & 32.64 $\pm$ 4.18 & 10.88 $\pm$ 0.23 & 12.30 $\pm$ 1.37 & 24.91 $\pm$ 2.62 & 20.18 $\pm$ 10.43 \\
+Continued CT & 33.43 $\pm$ 3.82 & 10.99 $\pm$ 0.20 & 11.62 $\pm$ 0.74 & 24.62 $\pm$ 2.59 & 20.17 $\pm$ 10.85 \\
+Direct adjustment & 34.50 $\pm$ 4.01 & 11.16 $\pm$ 0.22 & 11.89 $\pm$ 0.64 & 25.54 $\pm$ 2.57 & 20.77 $\pm$ 11.29 \\
+Query only & 34.56 $\pm$ 6.54 & 12.03 $\pm$ 0.96 & 16.52 $\pm$ 2.96 & 30.03 $\pm$ 3.40 & 23.29 $\pm$ 10.73 \\
+Both paths & 34.16 $\pm$ 6.44 & 12.14 $\pm$ 1.01 & 16.40 $\pm$ 3.23 & 30.47 $\pm$ 2.99 & 23.29 $\pm$ 10.67 \\
+Both paths + JS & 34.15 $\pm$ 6.36 & 12.15 $\pm$ 0.95 & 16.31 $\pm$ 3.09 & 30.04 $\pm$ 3.24 & 23.16 $\pm$ 10.59 \\
+\hline\end{tabular*}\par\endgroup
+\subsection*{Fixed schedules}
+\par\begingroup\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\hline Test fold & Training folds & CT center & CT window & Adaptation center & Adaptation window \\ \hline
+0 & 1, 2, 3 & 7 & 5--11 & 3 & 2--5 \\
+1 & 0, 2, 3 & 8 & 5--12 & 3 & 2--5 \\
+2 & 0, 1, 3 & 8 & 5--12 & 6 & 4--9 \\
+3 & 0, 1, 2 & 8 & 5--12 & 3 & 2--5 \\
+\hline\end{tabular*}\par\endgroup
+The CT center is the median of the three earlier selected durations for each encoder and fold. All adaptations share a previously selected schedule within that fold. No validation, hyperparameter search or checkpoint reselection was performed in this repetition.
+\newpage\section*{S4. Variation across seeds with Cox fine-tuned BYOL}
+Each fold column gives mean $\pm$ sample SD over ten separate model fits (\%). The last column summarizes the four fold means with their sample SD, following the aggregation order in the MIUA pretraining study. The paired tests use the ten individual seeds, each first averaged over four folds.
+\par\begingroup\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\hline Model & Fold 0 & Fold 1 & Fold 2 & Fold 3 & Across folds \\ \hline
+\multicolumn{6}{@{}l}{\textbf{5-year AUC}}\\
+Initial CT & 92.34 $\pm$ 0.47 & 83.63 $\pm$ 0.80 & 73.27 $\pm$ 0.83 & 80.76 $\pm$ 0.94 & 82.50 $\pm$ 7.88 \\
+Continued CT & 92.37 $\pm$ 0.46 & 83.67 $\pm$ 0.81 & 73.18 $\pm$ 0.93 & 80.85 $\pm$ 0.90 & 82.52 $\pm$ 7.93 \\
+Direct adjustment & 92.52 $\pm$ 0.44 & 83.74 $\pm$ 0.80 & 73.51 $\pm$ 0.91 & 80.93 $\pm$ 0.89 & 82.68 $\pm$ 7.86 \\
+Query only & 92.81 $\pm$ 0.52 & 83.93 $\pm$ 0.80 & 74.14 $\pm$ 1.32 & 81.05 $\pm$ 0.83 & 82.98 $\pm$ 7.73 \\
+Both paths & 92.82 $\pm$ 0.51 & 83.98 $\pm$ 0.81 & 74.08 $\pm$ 1.31 & 81.11 $\pm$ 0.85 & 83.00 $\pm$ 7.76 \\
+Both paths + JS & 92.81 $\pm$ 0.52 & 83.98 $\pm$ 0.81 & 74.11 $\pm$ 1.30 & 81.11 $\pm$ 0.84 & 83.01 $\pm$ 7.74 \\
+\multicolumn{6}{@{}l}{\textbf{10-year AUC}}\\
+Initial CT & 86.68 $\pm$ 0.56 & 78.64 $\pm$ 0.56 & 78.36 $\pm$ 0.41 & 84.82 $\pm$ 0.68 & 82.13 $\pm$ 4.26 \\
+Continued CT & 86.69 $\pm$ 0.55 & 78.66 $\pm$ 0.55 & 78.33 $\pm$ 0.39 & 84.88 $\pm$ 0.69 & 82.14 $\pm$ 4.28 \\
+Direct adjustment & 86.73 $\pm$ 0.54 & 78.71 $\pm$ 0.54 & 78.34 $\pm$ 0.38 & 84.97 $\pm$ 0.67 & 82.19 $\pm$ 4.29 \\
+Query only & 86.81 $\pm$ 0.49 & 78.97 $\pm$ 0.57 & 78.12 $\pm$ 0.79 & 85.18 $\pm$ 0.62 & 82.27 $\pm$ 4.37 \\
+Both paths & 86.78 $\pm$ 0.50 & 79.02 $\pm$ 0.57 & 78.00 $\pm$ 0.77 & 85.23 $\pm$ 0.63 & 82.26 $\pm$ 4.39 \\
+Both paths + JS & 86.77 $\pm$ 0.51 & 79.01 $\pm$ 0.57 & 77.98 $\pm$ 0.71 & 85.22 $\pm$ 0.64 & 82.25 $\pm$ 4.40 \\
+\multicolumn{6}{@{}l}{\textbf{Harrell's C}}\\
+Initial CT & 86.71 $\pm$ 0.59 & 78.18 $\pm$ 0.40 & 76.22 $\pm$ 0.40 & 83.27 $\pm$ 0.76 & 81.10 $\pm$ 4.78 \\
+Continued CT & 86.72 $\pm$ 0.57 & 78.20 $\pm$ 0.40 & 76.19 $\pm$ 0.43 & 83.33 $\pm$ 0.76 & 81.11 $\pm$ 4.80 \\
+Direct adjustment & 86.77 $\pm$ 0.55 & 78.25 $\pm$ 0.39 & 76.11 $\pm$ 0.42 & 83.40 $\pm$ 0.73 & 81.13 $\pm$ 4.85 \\
+Query only & 86.74 $\pm$ 0.51 & 78.43 $\pm$ 0.38 & 75.50 $\pm$ 0.94 & 83.52 $\pm$ 0.67 & 81.05 $\pm$ 5.03 \\
+Both paths & 86.69 $\pm$ 0.52 & 78.47 $\pm$ 0.38 & 75.32 $\pm$ 0.90 & 83.56 $\pm$ 0.69 & 81.01 $\pm$ 5.09 \\
+Both paths + JS & 86.68 $\pm$ 0.52 & 78.47 $\pm$ 0.38 & 75.32 $\pm$ 0.85 & 83.55 $\pm$ 0.70 & 81.01 $\pm$ 5.08 \\
+\multicolumn{6}{@{}l}{\textbf{Binary AUROC}}\\
+Initial CT & 87.18 $\pm$ 0.57 & 78.95 $\pm$ 0.54 & 78.44 $\pm$ 0.40 & 84.82 $\pm$ 0.74 & 82.35 $\pm$ 4.33 \\
+Continued CT & 87.18 $\pm$ 0.56 & 78.97 $\pm$ 0.53 & 78.40 $\pm$ 0.40 & 84.88 $\pm$ 0.74 & 82.36 $\pm$ 4.35 \\
+Direct adjustment & 87.24 $\pm$ 0.54 & 79.03 $\pm$ 0.52 & 78.47 $\pm$ 0.39 & 84.98 $\pm$ 0.71 & 82.43 $\pm$ 4.35 \\
+Query only & 87.37 $\pm$ 0.48 & 79.29 $\pm$ 0.55 & 78.36 $\pm$ 0.77 & 85.19 $\pm$ 0.66 & 82.55 $\pm$ 4.41 \\
+Both paths & 87.35 $\pm$ 0.49 & 79.34 $\pm$ 0.55 & 78.25 $\pm$ 0.75 & 85.25 $\pm$ 0.68 & 82.55 $\pm$ 4.44 \\
+Both paths + JS & 87.34 $\pm$ 0.50 & 79.33 $\pm$ 0.55 & 78.24 $\pm$ 0.70 & 85.25 $\pm$ 0.68 & 82.54 $\pm$ 4.44 \\
+\multicolumn{6}{@{}l}{\textbf{AUPRC}}\\
+Initial CT & 31.11 $\pm$ 4.69 & 10.63 $\pm$ 0.37 & 14.41 $\pm$ 2.84 & 22.20 $\pm$ 3.55 & 19.59 $\pm$ 9.06 \\
+Continued CT & 31.43 $\pm$ 4.67 & 10.65 $\pm$ 0.37 & 13.75 $\pm$ 2.35 & 21.65 $\pm$ 3.48 & 19.37 $\pm$ 9.28 \\
+Direct adjustment & 32.01 $\pm$ 4.60 & 10.70 $\pm$ 0.36 & 15.30 $\pm$ 3.48 & 22.24 $\pm$ 3.50 & 20.06 $\pm$ 9.27 \\
+Query only & 32.48 $\pm$ 4.88 & 10.93 $\pm$ 0.48 & 19.76 $\pm$ 1.62 & 25.57 $\pm$ 4.84 & 22.18 $\pm$ 9.13 \\
+Both paths & 32.46 $\pm$ 4.05 & 10.99 $\pm$ 0.48 & 19.43 $\pm$ 1.63 & 25.81 $\pm$ 4.59 & 22.17 $\pm$ 9.16 \\
+Both paths + JS & 32.39 $\pm$ 4.08 & 10.99 $\pm$ 0.48 & 19.43 $\pm$ 1.64 & 25.76 $\pm$ 4.60 & 22.14 $\pm$ 9.13 \\
+\hline\end{tabular*}\par\endgroup
+\subsection*{Fixed schedules}
+\par\begingroup\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\hline Test fold & Training folds & CT center & CT window & Adaptation center & Adaptation window \\ \hline
+0 & 1, 2, 3 & 8 & 5--12 & 9 & 6--14 \\
+1 & 0, 2, 3 & 14 & 9--21 & 3 & 2--5 \\
+2 & 0, 1, 3 & 15 & 10--23 & 12 & 8--18 \\
+3 & 0, 1, 2 & 9 & 6--14 & 6 & 4--9 \\
+\hline\end{tabular*}\par\endgroup
+The CT center is the median of the three earlier selected durations for each encoder and fold. All adaptations share a previously selected schedule within that fold. No validation, hyperparameter search or checkpoint reselection was performed in this repetition.
+\newpage\section*{S5. Both paths + JS versus controls with Pretrained BYOL}
+We tested whether both paths with JS improve performance over the indicated comparator. The paired bootstrap difference and 95\% interval use pooled ensemble predictions. The seed difference averages ten matched differences of fold means. Both differences are in percentage points. Wins count positive seed differences. The $p$-values apply to the seed differences.
+\par\begingroup\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\hline Comparator & Pooled $\Delta$ [95\% CI] & Seed $\Delta$ & Wins & $t_9$ & Raw $p$ & Holm $p$ \\ \hline
+\multicolumn{7}{@{}l}{\textbf{5-year AUC}}\\
+Initial CT & 0.62 [-0.45, 1.73] & 0.560 & 9 & 4.20 & 0.001 & 0.029 \\
+Continued CT & 1.02 [-0.14, 2.32] & 0.470 & 9 & 3.16 & 0.006 & 0.133 \\
+Direct adjustment & 0.92 [-0.05, 2.03] & 0.258 & 7 & 2.28 & 0.024 & 0.441 \\
+Query only & 0.24 [-0.02, 0.56] & 0.096 & 7 & 2.32 & 0.023 & 0.431 \\
+Both paths & 0.25 [0.01, 0.52] & 0.060 & 8 & 2.98 & 0.008 & 0.169 \\
+\multicolumn{7}{@{}l}{\textbf{10-year AUC}}\\
+Initial CT & 0.26 [-0.56, 1.05] & 0.295 & 9 & 4.30 & $9.97\times10^{-4}$ & 0.026 \\
+Continued CT & 0.52 [-0.25, 1.34] & 0.296 & 9 & 4.47 & $7.82\times10^{-4}$ & 0.021 \\
+Direct adjustment & 0.56 [-0.09, 1.25] & 0.243 & 9 & 3.88 & 0.002 & 0.045 \\
+Query only & 0.05 [-0.10, 0.22] & 0.002 & 5 & 0.08 & 0.467 & 1.000 \\
+Both paths & 0.10 [-0.02, 0.25] & 0.008 & 7 & 0.54 & 0.301 & 1.000 \\
+\multicolumn{7}{@{}l}{\textbf{Harrell's C}}\\
+Initial CT & -0.04 [-0.84, 0.73] & -0.029 & 4 & -0.47 & 0.676 & 1.000 \\
+Continued CT & 0.25 [-0.54, 1.08] & -0.028 & 4 & -0.44 & 0.664 & 1.000 \\
+Direct adjustment & 0.33 [-0.32, 1.03] & -0.036 & 4 & -0.73 & 0.759 & 1.000 \\
+Query only & 0.05 [-0.10, 0.23] & -0.023 & 4 & -1.19 & 0.868 & 1.000 \\
+Both paths & 0.13 [-0.01, 0.29] & 0.023 & 7 & 1.86 & 0.048 & 0.811 \\
+\multicolumn{7}{@{}l}{\textbf{Binary AUROC}}\\
+Initial CT & 0.34 [-0.45, 1.11] & 0.372 & 10 & 5.37 & $2.25\times10^{-4}$ & 0.005 \\
+Continued CT & 0.59 [-0.18, 1.42] & 0.358 & 10 & 5.08 & $3.33\times10^{-4}$ & 0.006 \\
+Direct adjustment & 0.61 [-0.04, 1.31] & 0.281 & 9 & 4.30 & $9.94\times10^{-4}$ & 0.012 \\
+Query only & 0.06 [-0.09, 0.24] & 0.017 & 6 & 0.74 & 0.238 & 1.000 \\
+Both paths & 0.11 [-0.02, 0.26] & 0.013 & 7 & 0.99 & 0.173 & 1.000 \\
+\multicolumn{7}{@{}l}{\textbf{AUPRC}}\\
+Initial CT & 2.25 [0.06, 5.23] & 2.979 & 9 & 4.48 & $7.65\times10^{-4}$ & 0.011 \\
+Continued CT & 2.27 [0.13, 5.33] & 2.995 & 9 & 4.46 & $7.88\times10^{-4}$ & 0.011 \\
+Direct adjustment & 1.76 [-0.09, 4.32] & 2.393 & 9 & 3.61 & 0.003 & 0.031 \\
+Query only & -0.07 [-0.36, 0.17] & -0.124 & 3 & -1.31 & 0.889 & 1.000 \\
+Both paths & -0.09 [-0.47, 0.29] & -0.127 & 2 & -1.76 & 0.944 & 1.000 \\
+\hline\end{tabular*}\par\endgroup
+\textbf{Inference.} Following the MIUA pretraining study, we used one-sided paired $t$-tests over matched runs and Holm adjustment at $\alpha=0.05$. Both encoders start from BYOL. The contrasts therefore address clinical conditioning and supervised fine-tuning. There is no randomly initialized encoder arm.
+
+Holm families for JS versus controls span both encoders (30 survival tests and 20 binary tests separately). Encoder comparisons form separate families of 18 survival and 12 binary tests. All fits share participants. A small seed-based $p$-value indicates consistency across training runs on these data and can coexist with a participant interval spanning zero.
+\newpage\section*{S6. Both paths + JS versus controls with Cox fine-tuned BYOL}
+We tested whether both paths with JS improve performance over the indicated comparator. The paired bootstrap difference and 95\% interval use pooled ensemble predictions. The seed difference averages ten matched differences of fold means. Both differences are in percentage points. Wins count positive seed differences. The $p$-values apply to the seed differences.
+\par\begingroup\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\hline Comparator & Pooled $\Delta$ [95\% CI] & Seed $\Delta$ & Wins & $t_9$ & Raw $p$ & Holm $p$ \\ \hline
+\multicolumn{7}{@{}l}{\textbf{5-year AUC}}\\
+Initial CT & 0.21 [-1.13, 1.39] & 0.505 & 10 & 5.71 & $1.45\times10^{-4}$ & 0.004 \\
+Continued CT & 0.31 [-1.02, 1.50] & 0.488 & 10 & 5.65 & $1.57\times10^{-4}$ & 0.005 \\
+Direct adjustment & 0.18 [-1.00, 1.22] & 0.330 & 10 & 4.85 & $4.57\times10^{-4}$ & 0.013 \\
+Query only & 0.09 [-0.04, 0.25] & 0.024 & 6 & 1.51 & 0.083 & 1.000 \\
+Both paths & 0.10 [0.01, 0.20] & 0.008 & 6 & 1.69 & 0.062 & 0.996 \\
+\multicolumn{7}{@{}l}{\textbf{10-year AUC}}\\
+Initial CT & -0.30 [-1.28, 0.56] & 0.119 & 9 & 2.92 & 0.009 & 0.180 \\
+Continued CT & -0.26 [-1.20, 0.58] & 0.107 & 9 & 2.57 & 0.015 & 0.303 \\
+Direct adjustment & -0.27 [-1.09, 0.45] & 0.057 & 8 & 1.49 & 0.085 & 1.000 \\
+Query only & -0.01 [-0.08, 0.08] & -0.022 & 4 & -2.01 & 0.962 & 1.000 \\
+Both paths & 0.05 [-0.00, 0.11] & -0.010 & 4 & -1.14 & 0.859 & 1.000 \\
+\multicolumn{7}{@{}l}{\textbf{Harrell's C}}\\
+Initial CT & -0.44 [-1.40, 0.40] & -0.089 & 4 & -1.67 & 0.935 & 1.000 \\
+Continued CT & -0.40 [-1.34, 0.44] & -0.104 & 2 & -1.97 & 0.960 & 1.000 \\
+Direct adjustment & -0.39 [-1.21, 0.35] & -0.124 & 2 & -2.49 & 0.983 & 1.000 \\
+Query only & -0.01 [-0.09, 0.09] & -0.041 & 0 & -3.93 & 0.998 & 1.000 \\
+Both paths & 0.06 [0.00, 0.12] & -0.002 & 7 & -0.28 & 0.608 & 1.000 \\
+\multicolumn{7}{@{}l}{\textbf{Binary AUROC}}\\
+Initial CT & -0.22 [-1.17, 0.61] & 0.191 & 9 & 4.91 & $4.18\times10^{-4}$ & 0.008 \\
+Continued CT & -0.18 [-1.10, 0.64] & 0.178 & 9 & 4.46 & $7.92\times10^{-4}$ & 0.011 \\
+Direct adjustment & -0.21 [-1.01, 0.50] & 0.111 & 9 & 3.09 & 0.006 & 0.058 \\
+Query only & 0.00 [-0.08, 0.09] & -0.014 & 5 & -1.39 & 0.901 & 1.000 \\
+Both paths & 0.05 [-0.00, 0.11] & -0.008 & 4 & -1.11 & 0.853 & 1.000 \\
+\multicolumn{7}{@{}l}{\textbf{AUPRC}}\\
+Initial CT & 2.26 [0.32, 6.16] & 2.555 & 9 & 4.68 & $5.73\times10^{-4}$ & 0.010 \\
+Continued CT & 2.20 [0.25, 6.09] & 2.774 & 9 & 4.56 & $6.81\times10^{-4}$ & 0.011 \\
+Direct adjustment & 1.99 [0.21, 5.68] & 2.083 & 8 & 3.33 & 0.004 & 0.044 \\
+Query only & 0.04 [-0.16, 0.25] & -0.041 & 4 & -0.31 & 0.619 & 1.000 \\
+Both paths & -0.01 [-0.08, 0.04] & -0.031 & 5 & -1.49 & 0.914 & 1.000 \\
+\hline\end{tabular*}\par\endgroup
+\textbf{Inference.} Following the MIUA pretraining study, we used one-sided paired $t$-tests over matched runs and Holm adjustment at $\alpha=0.05$. Both encoders start from BYOL. The contrasts therefore address clinical conditioning and supervised fine-tuning. There is no randomly initialized encoder arm.
+
+Holm families for JS versus controls span both encoders (30 survival tests and 20 binary tests separately). Encoder comparisons form separate families of 18 survival and 12 binary tests. All fits share participants. A small seed-based $p$-value indicates consistency across training runs on these data and can coexist with a participant interval spanning zero.
+\newpage\section*{S7. Cox fine-tuning versus pretrained BYOL}
+For each model we tested whether Cox fine-tuning improves performance over pretrained BYOL. The paired bootstrap difference and 95\% interval use pooled ensemble predictions. The seed difference averages ten matched differences of fold means. Both differences are in percentage points. Wins count positive seed differences. The $p$-values apply to the seed differences.
+\par\begingroup\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\hline Model & Pooled $\Delta$ [95\% CI] & Seed $\Delta$ & Wins & $t_9$ & Raw $p$ & Holm $p$ \\ \hline
+\multicolumn{7}{@{}l}{\textbf{5-year AUC}}\\
+Initial CT & -0.82 [-2.55, 0.87] & -0.327 & 0 & -4.41 & 0.999 & 1.000 \\
+Continued CT & -0.51 [-2.38, 1.39] & -0.400 & 0 & -5.17 & 1.000 & 1.000 \\
+Direct adjustment & -0.49 [-2.35, 1.37] & -0.454 & 0 & -5.98 & 1.000 & 1.000 \\
+Query only & -1.07 [-2.52, 0.45] & -0.310 & 3 & -2.04 & 0.964 & 1.000 \\
+Both paths & -1.08 [-2.54, 0.48] & -0.331 & 3 & -2.34 & 0.978 & 1.000 \\
+Both paths + JS & -1.22 [-2.68, 0.28] & -0.382 & 3 & -2.92 & 0.992 & 1.000 \\
+\multicolumn{7}{@{}l}{\textbf{10-year AUC}}\\
+Initial CT & -1.04 [-2.26, 0.19] & -0.644 & 0 & -5.94 & 1.000 & 1.000 \\
+Continued CT & -0.82 [-2.07, 0.48] & -0.632 & 0 & -6.67 & 1.000 & 1.000 \\
+Direct adjustment & -0.76 [-2.01, 0.52] & -0.634 & 0 & -6.86 & 1.000 & 1.000 \\
+Query only & -1.54 [-2.65, -0.43] & -0.797 & 1 & -5.37 & 1.000 & 1.000 \\
+Both paths & -1.54 [-2.66, -0.43] & -0.803 & 1 & -5.79 & 1.000 & 1.000 \\
+Both paths + JS & -1.60 [-2.72, -0.47] & -0.821 & 0 & -6.10 & 1.000 & 1.000 \\
+\multicolumn{7}{@{}l}{\textbf{Harrell's C}}\\
+Initial CT & -1.00 [-2.20, 0.22] & -0.570 & 0 & -5.82 & 1.000 & 1.000 \\
+Continued CT & -0.75 [-2.02, 0.59] & -0.554 & 0 & -6.30 & 1.000 & 1.000 \\
+Direct adjustment & -0.67 [-1.94, 0.63] & -0.541 & 0 & -6.59 & 1.000 & 1.000 \\
+Query only & -1.34 [-2.40, -0.27] & -0.613 & 1 & -4.31 & 0.999 & 1.000 \\
+Both paths & -1.32 [-2.39, -0.25] & -0.605 & 1 & -4.52 & 0.999 & 1.000 \\
+Both paths + JS & -1.40 [-2.47, -0.33] & -0.630 & 1 & -4.90 & 1.000 & 1.000 \\
+\multicolumn{7}{@{}l}{\textbf{Binary AUROC}}\\
+Initial CT & -1.02 [-2.22, 0.21] & -0.625 & 0 & -5.63 & 1.000 & 1.000 \\
+Continued CT & -0.80 [-2.07, 0.48] & -0.626 & 0 & -6.32 & 1.000 & 1.000 \\
+Direct adjustment & -0.76 [-2.00, 0.53] & -0.635 & 0 & -6.60 & 1.000 & 1.000 \\
+Query only & -1.51 [-2.60, -0.44] & -0.775 & 1 & -5.03 & 1.000 & 1.000 \\
+Both paths & -1.52 [-2.61, -0.44] & -0.784 & 1 & -5.51 & 1.000 & 1.000 \\
+Both paths + JS & -1.58 [-2.67, -0.49] & -0.806 & 0 & -5.84 & 1.000 & 1.000 \\
+\multicolumn{7}{@{}l}{\textbf{AUPRC}}\\
+Initial CT & -2.25 [-4.88, -0.07] & -0.594 & 5 & -1.25 & 0.878 & 1.000 \\
+Continued CT & -2.16 [-4.85, 0.05] & -0.798 & 2 & -1.95 & 0.959 & 1.000 \\
+Direct adjustment & -2.47 [-5.22, -0.16] & -0.708 & 3 & -1.91 & 0.955 & 1.000 \\
+Query only & -2.35 [-5.10, 0.93] & -1.102 & 5 & -1.24 & 0.876 & 1.000 \\
+Both paths & -2.31 [-4.98, 0.99] & -1.114 & 5 & -1.32 & 0.891 & 1.000 \\
+Both paths + JS & -2.23 [-4.91, 1.05] & -1.018 & 5 & -1.24 & 0.877 & 1.000 \\
+\hline\end{tabular*}\par\endgroup
+\textbf{Inference.} Following the MIUA pretraining study, we used one-sided paired $t$-tests over matched runs and Holm adjustment at $\alpha=0.05$. Both encoders start from BYOL. The contrasts therefore address clinical conditioning and supervised fine-tuning. There is no randomly initialized encoder arm.
+
+Holm families for JS versus controls span both encoders (30 survival tests and 20 binary tests separately). Encoder comparisons form separate families of 18 survival and 12 binary tests. All fits share participants. A small seed-based $p$-value indicates consistency across training runs on these data and can coexist with a participant interval spanning zero.
+\newpage\section*{S8. Pooling, resampling and sensitivity to score scale}
+We retained all ten distinct seeds drawn with Python's SystemRandom from the ten-digit part of the unsigned 32-bit range.
+1914370597, 3528973399, 2828166314, 3346139885, 1911163504, 1827476197, 2380844726, 1027090500, 2912509378, 3032485898.
+For each participant we averaged the checkpoint log risks in the fixed window, then averaged those scores across seeds. We concatenated the four disjoint test folds and drew 3,654 participants with replacement 5,000 times (seed 3824726093). All comparisons share the same draws. Binary endpoints use eligible participants in each draw. We report the 2.5th and 97.5th percentiles of scores or paired differences. These intervals condition on the fitted models, splits and training-fold censoring weights and exclude selection uncertainty.
+
+The Cox partial likelihood leaves the origin of the score unspecified. Comparing patients across fitted models can therefore change the pooled ranking. Columns below show pooled scores under three conventions. Raw uses the main analysis. Standardized uses each fit's training mean and SD before seed averaging. Rank uses within-fold percentiles. The final column avoids cross-fold comparisons by averaging four fold scores.
+\par\begingroup\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\hline Encoder & Metric & Raw & Standardized & Rank & Fold mean \\ \hline
+\multicolumn{6}{@{}l}{\textbf{Initial CT}}\\
+Pretrained BYOL & 5-year AUC & 82.68 & 83.01 & 83.36 & 82.97 \\
+ & 10-year AUC & 82.59 & 82.70 & 82.85 & 82.88 \\
+ & Harrell's C & 81.51 & 81.66 & 81.85 & 81.80 \\
+\multicolumn{6}{@{}l}{\textbf{Direct adjustment}}\\
+Pretrained BYOL & 5-year AUC & 82.38 & 83.20 & 83.72 & 83.33 \\
+ & 10-year AUC & 82.28 & 82.71 & 82.94 & 82.99 \\
+ & Harrell's C & 81.13 & 81.64 & 81.92 & 81.87 \\
+\multicolumn{6}{@{}l}{\textbf{Both paths + JS}}\\
+Pretrained BYOL & 5-year AUC & 83.30 & 83.64 & 84.16 & 83.70 \\
+ & 10-year AUC & 82.85 & 83.04 & 83.27 & 83.31 \\
+ & Harrell's C & 81.46 & 81.70 & 81.98 & 81.90 \\
+\multicolumn{6}{@{}l}{\textbf{Initial CT}}\\
+Cox fine-tuned BYOL & 5-year AUC & 81.86 & 82.67 & 83.10 & 82.75 \\
+ & 10-year AUC & 81.55 & 82.06 & 82.28 & 82.37 \\
+ & Harrell's C & 80.51 & 81.11 & 81.36 & 81.32 \\
+\multicolumn{6}{@{}l}{\textbf{Direct adjustment}}\\
+Cox fine-tuned BYOL & 5-year AUC & 81.89 & 82.77 & 83.27 & 82.90 \\
+ & 10-year AUC & 81.52 & 82.09 & 82.31 & 82.40 \\
+ & Harrell's C & 80.46 & 81.11 & 81.38 & 81.34 \\
+\multicolumn{6}{@{}l}{\textbf{Both paths + JS}}\\
+Cox fine-tuned BYOL & 5-year AUC & 82.07 & 83.16 & 83.80 & 83.40 \\
+ & 10-year AUC & 81.25 & 82.17 & 82.41 & 82.52 \\
+ & Harrell's C & 80.07 & 81.01 & 81.35 & 81.30 \\
+\hline\end{tabular*}\par\endgroup
+\subsection*{Reading the accompanying workbook}
+Image denotes initial CT, C0 continued training, C7d direct adjustment, C7q query only, C7 both paths and C6 both paths with JS. The workbook contains all 480 evaluations with the fold and seed, the ten pairs used for inference, unrounded test statistics and a secondary analysis using separately pooled seed predictions. Selection during earlier model development limits generalization claims.
+\newpage\section*{S9. Time-dependent precision and recall}
+The historical binary AUPRC in S1--S7 uses a selected subset. Here we estimate cumulative/dynamic AUPRC for the full cohort. At each threshold, precision is the weighted fraction of predicted positives who fractured by the horizon. Recall is the weighted fraction of cases detected. We integrate by trapezoids, starting at recall zero and precision one.
+
+Cases receive weight $1/\widehat G(T_i)$ at their fracture time. Controls observed beyond horizon $t$ receive $1/\widehat G(t)$. Earlier censoring receives zero weight. Each censoring survival function is fitted on the corresponding outer training folds. Estimates assume independent censoring. The 5,000 paired participant draws follow S8.
+
+\subsection*{5-year AUPRC (\%)}
+44 cases, 3190 controls and 420 censored by the horizon. Weighted prevalence was 1.28\%.
+\par\begingroup\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}\hline Encoder & Model & Pooled [95\% CI] & Fold 0 & Fold 1 & Fold 2 & Fold 3 \\ \hline
+Pretrained BYOL & Initial CT & 5.95 [3.43, 9.76] & 17.11 & 3.81 & 2.50 & 10.48 \\
+ & Continued CT & 6.00 [3.44, 9.89] & 18.91 & 3.92 & 2.46 & 10.60 \\
+ & Direct adjustment & 6.30 [3.55, 10.49] & 19.23 & 3.99 & 2.67 & 11.95 \\
+ & Query only & 7.22 [3.93, 12.45] & 21.65 & 4.26 & 4.20 & 18.70 \\
+ & Both paths & 7.26 [3.98, 12.45] & 22.85 & 4.29 & 3.63 & 18.41 \\
+ & Both paths + JS & 7.18 [3.95, 12.20] & 22.89 & 4.29 & 3.84 & 18.40 \\
+Cox fine-tuned BYOL & Initial CT & 4.71 [2.84, 7.71] & 15.96 & 3.88 & 2.74 & 8.77 \\
+ & Continued CT & 4.69 [2.81, 7.65] & 16.47 & 3.89 & 2.72 & 8.80 \\
+ & Direct adjustment & 4.81 [2.85, 7.92] & 17.94 & 3.92 & 2.99 & 9.08 \\
+ & Query only & 5.79 [3.21, 10.35] & 22.22 & 3.95 & 5.79 & 11.34 \\
+ & Both paths & 5.84 [3.23, 10.44] & 26.87 & 4.01 & 5.79 & 11.39 \\
+ & Both paths + JS & 5.83 [3.23, 10.40] & 20.87 & 4.01 & 5.80 & 11.40 \\
+\hline\end{tabular*}\par\endgroup
+\subsection*{10-year AUPRC (\%)}
+92 cases, 2463 controls and 1099 censored by the horizon. Weighted prevalence was 2.92\%.
+\par\begingroup\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}\hline Encoder & Model & Pooled [95\% CI] & Fold 0 & Fold 1 & Fold 2 & Fold 3 \\ \hline
+Pretrained BYOL & Initial CT & 13.87 [9.50, 20.30] & 31.24 & 9.19 & 10.22 & 20.10 \\
+ & Continued CT & 13.84 [9.46, 20.35] & 32.38 & 9.28 & 10.35 & 19.65 \\
+ & Direct adjustment & 14.27 [9.72, 20.96] & 33.21 & 9.41 & 10.03 & 20.97 \\
+ & Query only & 15.83 [10.68, 23.39] & 28.77 & 9.92 & 15.81 & 26.48 \\
+ & Both paths & 15.83 [10.68, 23.35] & 28.37 & 10.00 & 12.53 & 26.11 \\
+ & Both paths + JS & 15.75 [10.64, 23.24] & 28.42 & 9.99 & 15.49 & 26.10 \\
+Cox fine-tuned BYOL & Initial CT & 11.95 [8.33, 17.40] & 26.88 & 9.03 & 10.64 & 19.52 \\
+ & Continued CT & 12.02 [8.35, 17.52] & 27.37 & 9.03 & 10.49 & 19.53 \\
+ & Direct adjustment & 12.19 [8.43, 17.76] & 28.17 & 9.03 & 14.96 & 19.97 \\
+ & Query only & 13.88 [9.22, 21.45] & 27.60 & 9.13 & 18.38 & 23.87 \\
+ & Both paths & 13.91 [9.21, 21.51] & 30.82 & 9.20 & 18.35 & 24.46 \\
+ & Both paths + JS & 13.90 [9.21, 21.50] & 27.36 & 9.20 & 18.36 & 24.48 \\
+\hline\end{tabular*}\par\endgroup
+\newpage\section*{S10. Paired comparisons of time-dependent AUPRC}
+Differences are in percentage points. Pooled differences use the seed ensemble and paired participant intervals. Seed differences and one-sided paired tests use ten pairs of four-fold means. Holm adjustment covers both horizons within each family, with 20 clinical comparisons and 12 encoder comparisons. The tests are exploratory. Wins count positive seed differences.
+\subsection*{5-year comparisons}
+\par\begingroup\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\hline Model & Pooled $\Delta$ [95\% CI] & Seed $\Delta$ & Wins & $t_9$ & Raw $p$ & Holm $p$ \\ \hline
+\multicolumn{7}{@{}l}{\textbf{Pretrained BYOL, both paths + JS minus listed model}}\\
+Initial CT & 1.23 [0.08, 3.37] & 2.091 & 9 & 4.59 & $6.53\times10^{-4}$ & 0.012 \\
+Continued CT & 1.18 [0.08, 3.25] & 1.918 & 9 & 4.16 & 0.001 & 0.021 \\
+Direct adjustment & 0.87 [-0.07, 2.59] & 1.459 & 8 & 2.93 & 0.008 & 0.084 \\
+Query only & -0.04 [-0.35, 0.13] & 0.085 & 6 & 1.12 & 0.146 & 1.000 \\
+Both paths & -0.08 [-0.39, 0.09] & -0.135 & 5 & -0.80 & 0.778 & 1.000 \\
+\multicolumn{7}{@{}l}{\textbf{Cox fine-tuned BYOL, both paths + JS minus listed model}}\\
+Initial CT & 1.11 [0.15, 3.55] & 2.209 & 9 & 4.65 & $6.00\times10^{-4}$ & 0.012 \\
+Continued CT & 1.13 [0.18, 3.51] & 2.178 & 9 & 4.54 & $7.00\times10^{-4}$ & 0.013 \\
+Direct adjustment & 1.01 [0.16, 3.24] & 1.792 & 9 & 3.64 & 0.003 & 0.032 \\
+Query only & 0.04 [-0.01, 0.12] & 0.194 & 5 & 0.81 & 0.221 & 1.000 \\
+Both paths & -0.01 [-0.08, 0.02] & 0.031 & 6 & 1.08 & 0.154 & 1.000 \\
+\multicolumn{7}{@{}l}{\textbf{Cox fine-tuning minus pretrained BYOL}}\\
+Initial CT & -1.24 [-2.92, -0.16] & -0.931 & 1 & -4.34 & 0.999 & 1.000 \\
+Continued CT & -1.30 [-3.03, -0.15] & -1.073 & 0 & -5.27 & 1.000 & 1.000 \\
+Direct adjustment & -1.49 [-3.37, -0.28] & -1.146 & 0 & -5.47 & 1.000 & 1.000 \\
+Query only & -1.43 [-3.28, 0.08] & -0.921 & 2 & -1.67 & 0.936 & 1.000 \\
+Both paths & -1.42 [-3.26, 0.16] & -0.980 & 3 & -1.71 & 0.940 & 1.000 \\
+Both paths + JS & -1.35 [-3.14, 0.24] & -0.813 & 3 & -1.82 & 0.949 & 1.000 \\
+\hline\end{tabular*}\par\endgroup
+\subsection*{10-year comparisons}
+\par\begingroup\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\hline Model & Pooled $\Delta$ [95\% CI] & Seed $\Delta$ & Wins & $t_9$ & Raw $p$ & Holm $p$ \\ \hline
+\multicolumn{7}{@{}l}{\textbf{Pretrained BYOL, both paths + JS minus listed model}}\\
+Initial CT & 1.88 [-0.13, 4.77] & 2.715 & 9 & 4.03 & 0.001 & 0.022 \\
+Continued CT & 1.91 [-0.04, 4.85] & 2.737 & 9 & 4.10 & 0.001 & 0.022 \\
+Direct adjustment & 1.48 [-0.23, 3.98] & 2.222 & 9 & 3.33 & 0.004 & 0.048 \\
+Query only & -0.08 [-0.34, 0.13] & -0.168 & 3 & -1.69 & 0.937 & 1.000 \\
+Both paths & -0.08 [-0.43, 0.27] & -0.133 & 2 & -1.88 & 0.953 & 1.000 \\
+\multicolumn{7}{@{}l}{\textbf{Cox fine-tuned BYOL, both paths + JS minus listed model}}\\
+Initial CT & 1.95 [0.19, 5.86] & 2.284 & 9 & 4.09 & 0.001 & 0.022 \\
+Continued CT & 1.88 [0.11, 5.77] & 2.523 & 9 & 4.01 & 0.002 & 0.022 \\
+Direct adjustment & 1.72 [0.11, 5.45] & 1.871 & 8 & 2.91 & 0.009 & 0.084 \\
+Query only & 0.03 [-0.18, 0.23] & -0.072 & 4 & -0.54 & 0.698 & 1.000 \\
+Both paths & -0.01 [-0.07, 0.04] & -0.031 & 5 & -1.41 & 0.905 & 1.000 \\
+\multicolumn{7}{@{}l}{\textbf{Cox fine-tuning minus pretrained BYOL}}\\
+Initial CT & -1.91 [-4.32, 0.03] & -0.465 & 5 & -1.03 & 0.836 & 1.000 \\
+Continued CT & -1.82 [-4.25, 0.16] & -0.682 & 3 & -1.83 & 0.950 & 1.000 \\
+Direct adjustment & -2.09 [-4.65, -0.04] & -0.545 & 4 & -1.57 & 0.925 & 1.000 \\
+Query only & -1.96 [-4.47, 1.22] & -0.992 & 5 & -1.12 & 0.854 & 1.000 \\
+Both paths & -1.91 [-4.40, 1.23] & -0.998 & 4 & -1.21 & 0.871 & 1.000 \\
+Both paths + JS & -1.85 [-4.30, 1.27] & -0.896 & 4 & -1.11 & 0.853 & 1.000 \\
+\hline\end{tabular*}\par\endgroup
+\end{document}

@@ -1,0 +1,1 @@
+{"arch":10,"dim":16,"heads":1,"lr":0.0011725,"wd":0.06604,"dropout":0.32,"image_dropout":0.018,"norm":false,"weighted":true,"vdrop":0.0,"seed":42}

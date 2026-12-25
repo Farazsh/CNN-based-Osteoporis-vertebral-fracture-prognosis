@@ -1,0 +1,1 @@
+{"path": "search/H17", "settings": {"seed": 42, "dim": 16, "heads": 2, "lr": 0.0020595332515994306, "wd": 0.06205205998258096, "dropout": 0.2842085628621501, "image_dropout": 0.08891596342306424, "norm": false, "weighted": false, "vdrop": 0.3, "arch": 11}, "best_overall": "search/H17"}
